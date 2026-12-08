@@ -24,9 +24,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses || true
-
       - name: Install dependencies
         run: npm install
 
@@ -35,6 +32,10 @@ jobs:
 
       - name: Create Android project
         run: npx cap add android
+
+      - name: Enable HTTP streams
+        run: |
+          sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
 
       - name: Sync app into Android
         run: npx cap sync android
