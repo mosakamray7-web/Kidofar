@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7fff9"><meta name="description" content="KidoFar — Watch, Enjoy, Grow.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>KidoFar — Watch • Enjoy • Grow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#18a957;--green2:#0c8c43;--ink:#17251d;--muted:#718078;--bg:#f7fff9;--line:#e7f1e9;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;min-height:100vh;padding-bottom:90px}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#ffffffed;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.iconbtn{width:42px;height:42px;border:0;border-radius:14px;background:#eef9f1;color:#167b40;font-size:22px;font-weight:900}
+.wordmark{font-weight:1000;font-size:29px;letter-spacing:-1.7px;color:#111}.wordmark .k{color:#f20d12}.wordmark .f{color:#f4cb00}
+.searchwrap{padding:16px 18px 4px}.search{width:100%;height:48px;border:1px solid #e0eee3;border-radius:16px;background:white;padding:0 16px;outline:none;box-shadow:0 5px 18px #0b54200a}.search:focus{border-color:#75c995}
+.hero{margin:16px 18px 24px;border-radius:25px;min-height:164px;padding:24px 22px;color:white;background:linear-gradient(120deg,#13a957,#72d58e);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border:30px solid #ffffff20;border-radius:50%;right:-35px;top:-85px}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1;margin:0 0 9px;font-weight:1000;letter-spacing:-1px}.hero p{margin:0;font-size:14px;font-weight:800;letter-spacing:.7px;opacity:.95}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;padding:0 19px 13px}.sectionhead h2{font-size:21px;margin:0;font-weight:1000}.total{font-size:12px;color:var(--muted);font-weight:800}
+.grid{padding:0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tile{border:1px solid var(--line);background:white;border-radius:18px;padding:0;overflow:hidden;text-align:left;box-shadow:0 5px 16px #0b54200a;min-width:0;transition:transform .15s}.tile:active{transform:scale(.97)}
+.poster{aspect-ratio:1.08/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.poster:before,.poster:after{content:"";position:absolute;border-radius:50%;background:#ffffff35}.poster:before{width:110px;height:110px;right:-35px;top:-35px}.poster:after{width:70px;height:70px;left:-22px;bottom:-20px}
+.poster .initial{font-size:clamp(29px,7vw,56px);font-weight:1000;color:#fff;text-shadow:0 3px 9px #0002;z-index:1}
+.tile .label{display:block;padding:10px 9px 12px;font-weight:900;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1100px);height:75px;padding:7px 10px max(7px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:20}
+.navitem{border:0;background:transparent;color:#87948b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:65px;font-size:11px;font-weight:900}.navitem .ico{font-size:21px}.navitem.active{color:var(--green2)}
+.view{display:none}.view.active{display:block}
+.pagehead{padding:20px 18px 10px;display:flex;align-items:center;gap:12px}.back{border:0;border-radius:12px;background:#eaf7ee;color:#138744;width:40px;height:40px;font-size:20px}.pagehead h2{margin:0;font-size:22px}
+.playerwrap{padding:14px 18px}.screen{background:#08120c;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff}
+video{width:100%;height:100%;object-fit:contain;background:#050806}.screen .loading{position:absolute;color:#fff;font-weight:900;background:#0008;padding:8px 13px;border-radius:20px;font-size:13px;pointer-events:none}
+.playtools{display:flex;justify-content:center;align-items:center;gap:12px;padding:15px 0;flex-wrap:wrap}.ctrl{border:0;border-radius:15px;background:#eaf7ee;color:#147b40;min-width:48px;height:46px;font-size:18px;font-weight:900}.ctrl.main{background:var(--green);color:#fff;width:58px;height:52px;font-size:21px}.ctrl small{font-size:9px;display:block}
+.player-title{font-size:20px;font-weight:1000;margin:3px 0}.player-sub{font-size:12px;color:var(--muted);font-weight:800}
+.player-extra{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid var(--line);border-radius:14px;background:white;padding:11px 14px;color:#355443;font-weight:900}
+.related{padding:0 18px}.related h3{margin:8px 0 12px}.relatedgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.empty{padding:35px 18px;text-align:center;color:var(--muted);font-weight:800}
+.drawerback{display:none;position:fixed;inset:0;background:#07150b66;z-index:30}.drawerback.show{display:block}.drawer{width:min(82vw,320px);height:100%;background:white;padding:24px 18px;box-shadow:15px 0 40px #0002}.drawer .wordmark{margin:12px 0 30px}.drawer button{width:100%;text-align:left;border:0;background:#f1faf3;padding:14px;border-radius:13px;margin:5px 0;color:#245438;font-weight:900}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.relatedgrid{grid-template-columns:repeat(5,1fr)}.hero{min-height:190px}.tile .label{font-size:15px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wordmark{font-size:26px}.hero{min-height:145px}}
+</style></head>
+<body><div class="app">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button><div class="wordmark"><span class="k">K</span>ido<span class="f">F</span>ar</div><button class="iconbtn" id="topSearch" aria-label="Search">⌕</button></header>
+<main>
+<section id="homeView" class="view active">
+<div class="searchwrap"><input id="searchInput" class="search" type="search" placeholder="Search cartoons..." autocomplete="off"></div>
+<div class="hero"><div><h1>KidoFar</h1><p>WATCH&nbsp; • &nbsp;ENJOY&nbsp; • &nbsp;GROW</p></div></div>
+<div class="sectionhead"><h2>All Cartoons</h2><span class="total" id="count">Loading...</span></div>
+<div class="grid" id="cartoonGrid"></div>
+</section>
+<section id="categoriesView" class="view"><div class="pagehead"><h2>Categories</h2></div><div class="empty">All cartoons are shown together in the All Cartoons section.</div></section>
+<section id="favoritesView" class="view"><div class="pagehead"><h2>Favorites</h2></div><div class="grid" id="favoriteGrid"></div><div class="empty" id="noFav">Your favorite cartoons will appear here.</div></section>
+<section id="playerView" class="view">
+<div class="pagehead"><button class="back" id="backBtn">‹</button><h2>Now Playing</h2></div>
+<div class="playerwrap">
+<div class="screen"><video id="video" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video><div class="loading" id="playerStatus">Choose a channel</div></div>
+<div class="playtools">
+<button class="ctrl" id="back10" title="Back 10 seconds">↶<small>10 sec</small></button>
+<button class="ctrl main" id="playPause" title="Play/Pause">▶</button>
+<button class="ctrl" id="forward10" title="Forward 10 seconds">↷<small>10 sec</small></button>
+<button class="ctrl" id="rotateBtn" title="Rotate screen">⟳<small>Rotate</small></button>
+<button class="ctrl" id="fullscreenBtn" title="Fullscreen">⛶<small>Full</small></button>
+</div>
+<div class="player-title" id="playingTitle">Select a cartoon</div><div class="player-sub">Live Cartoon Channel</div>
+<div class="player-extra"><button class="pill" id="subtitleBtn">CC · Subtitles</button><button class="pill" id="settingsBtn">⚙ Settings</button><button class="pill" id="favoriteBtn">♡ Favorite</button></div>
+</div>
+<div class="related"><h3>Related Cartoons</h3><div class="relatedgrid" id="relatedGrid"></div></div>
+</section>
+</main>
+<nav class="bottomnav" id="bottomNav">
+<button class="navitem active" data-view="home"><span class="ico">⌂</span>Home</button>
+<button class="navitem" data-view="categories"><span class="ico">▦</span>Categories</button>
+<button class="navitem" data-view="search"><span class="ico">⌕</span>Search</button>
+<button class="navitem" data-view="favorites"><span class="ico">♡</span>Favorites</button>
+</nav>
+</div>
+<div class="drawerback" id="drawerBack"><aside class="drawer"><div class="wordmark"><span class="k">K</span>ido<span class="f">F</span>ar</div><button data-dest="home">⌂ &nbsp; Home</button><button data-dest="categories">▦ &nbsp; Categories</button><button data-dest="favorites">♡ &nbsp; Favorites</button><button id="closeDrawer">✕ &nbsp; Close menu</button><p style="color:#8a9b90;font-size:12px;margin:24px 5px">Watch • Enjoy • Grow</p></aside></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+const grid=document.getElementById('cartoonGrid'), search=document.getElementById('searchInput'), video=document.getElementById('video');
+let channels=[], current=null, hls=null, favorites=JSON.parse(localStorage.getItem('kidofar-favs')||'[]');
+const colors=[['#12a95a','#76d99a'],['#2789d8','#7ec9ed'],['#f28a35','#ffd16a'],['#8c64d9','#c2a5f4'],['#ed6b85','#ffb5bb'],['#20a9a2','#8be1d4']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tile(c,i){let col=colors[i%colors.length],letter=(c.name.match(/[A-Za-z0-9]/)||['K'])[0];return `<button class="tile" data-id="${i}"><div class="poster" style="--c1:${col[0]};--c2:${col[1]}"><span class="initial">${esc(letter.toUpperCase())}</span></div><span class="label">${esc(c.name)}</span></button>`}
+function render(list,target=grid){target.innerHTML=list.map(c=>tile(c,channels.indexOf(c))).join('');target.querySelectorAll('.tile').forEach(b=>b.onclick=()=>openPlayer(Number(b.dataset.id)))}
+function updateHome(){let q=search.value.trim().toLowerCase();let found=channels.filter(c=>c.name.toLowerCase().includes(q));render(found);document.getElementById('count').textContent=found.length+' Cartoons'}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(name+'View').classList.add('active');document.getElementById('bottomNav').style.display=name==='player'?'none':'flex';document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.view===name));}
+function setStatus(s){document.getElementById('playerStatus').textContent=s;document.getElementById('playerStatus').style.display=s?'block':'none'}
+function stopStream(){if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute('src');video.load()}
+function openPlayer(i){current=channels[i];if(!current)return;showView('player');document.getElementById('playingTitle').textContent=current.name;document.getElementById('favoriteBtn').textContent=favorites.includes(i)?'♥ Favorite':'♡ Favorite';stopStream();setStatus('Connecting to stream…');
+ const url=current.url;
+ if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().catch(()=>setStatus('Tap Play to start'))}
+ else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().catch(()=>setStatus('Tap Play to start'))});hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)setStatus('Stream unavailable in browser')})}
+ else setStatus('This browser cannot play HLS streams');
+ render(channels.filter((c,j)=>j!==i).slice(0,6),document.getElementById('relatedGrid'));
+}
+video.addEventListener('playing',()=>setStatus(''));video.addEventListener('waiting',()=>setStatus('Buffering…'));video.addEventListener('error',()=>setStatus('Stream could not be played'));
+document.getElementById('playPause').onclick=()=>{if(video.paused)video.play().catch(()=>setStatus('Playback failed'));else video.pause()};
+video.addEventListener('play',()=>document.getElementById('playPause').textContent='Ⅱ');video.addEventListener('pause',()=>document.getElementById('playPause').textContent='▶');
+document.getElementById('back10').onclick=()=>{if(Number.isFinite(video.duration))video.currentTime=Math.max(0,video.currentTime-10)};
+document.getElementById('forward10').onclick=()=>{if(Number.isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+10)};
+document.getElementById('fullscreenBtn').onclick=()=>{const el=document.querySelector('.screen');if(document.fullscreenElement)document.exitFullscreen();else el.requestFullscreen?.()};
+document.getElementById('rotateBtn').onclick=async()=>{try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');else alert('Rotate your device to landscape mode.')}catch(e){alert('Please rotate your device manually.')}};
+document.getElementById('subtitleBtn').onclick=()=>{const tracks=video.textTracks;if(!tracks.length){alert('No subtitle track is provided by this live stream.');return}for(let t of tracks)t.mode=t.mode==='showing'?'disabled':'showing'};
+document.getElementById('settingsBtn').onclick=()=>{const rates=[1,1.25,1.5,2];let next=rates[(rates.indexOf(video.playbackRate)+1)%rates.length];video.playbackRate=next;alert('Playback speed: '+next+'x')};
+document.getElementById('favoriteBtn').onclick=()=>{if(current){let i=channels.indexOf(current);favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];localStorage.setItem('kidofar-favs',JSON.stringify(favorites));document.getElementById('favoriteBtn').textContent=favorites.includes(i)?'♥ Favorite':'♡ Favorite'}};
+document.getElementById('backBtn').onclick=()=>{stopStream();showView('home')};
+search.addEventListener('input',updateHome);
+document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>{let v=b.dataset.view;if(v==='search'){showView('home');search.focus();return}if(v==='favorites'){showView('favorites');let list=favorites.map(i=>channels[i]).filter(Boolean);render(list,document.getElementById('favoriteGrid'));document.getElementById('noFav').style.display=list.length?'none':'block';return}showView(v)});
+document.getElementById('topSearch').onclick=()=>{showView('home');search.focus()};
+document.getElementById('menuBtn').onclick=()=>document.getElementById('drawerBack').classList.add('show');
+document.getElementById('closeDrawer').onclick=()=>document.getElementById('drawerBack').classList.remove('show');
+document.getElementById('drawerBack').onclick=e=>{if(e.target.id==='drawerBack')e.currentTarget.classList.remove('show')};
+document.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{document.getElementById('drawerBack').classList.remove('show');showView(b.dataset.dest)});
+fetch('channels.json').then(r=>r.json()).then(data=>{channels=data;updateHome()}).catch(()=>{grid.innerHTML='<div class="empty">Could not load channel list. Check channels.json.</div>'});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
