@@ -29,16 +29,27 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:aut
 .navitem{border:0;background:transparent;color:#87948b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:65px;font-size:11px;font-weight:900}.navitem .ico{font-size:21px}.navitem.active{color:var(--green2)}
 .view{display:none}.view.active{display:block}
 .pagehead{padding:20px 18px 10px;display:flex;align-items:center;gap:12px}.back{border:0;border-radius:12px;background:#eaf7ee;color:#138744;width:40px;height:40px;font-size:20px}.pagehead h2{margin:0;font-size:22px}
-.playerwrap{padding:14px 18px}.screen{background:#08120c;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff}
-video{width:100%;height:100%;object-fit:contain;background:#050806}.screen .loading{position:absolute;color:#fff;font-weight:900;background:#0008;padding:8px 13px;border-radius:20px;font-size:13px;pointer-events:none}
-.playtools{display:flex;justify-content:center;align-items:center;gap:12px;padding:15px 0;flex-wrap:wrap}.ctrl{border:0;border-radius:15px;background:#eaf7ee;color:#147b40;min-width:48px;height:46px;font-size:18px;font-weight:900}.ctrl.main{background:var(--green);color:#fff;width:58px;height:52px;font-size:21px}.ctrl small{font-size:9px;display:block}
-.player-title{font-size:20px;font-weight:1000;margin:3px 0}.player-sub{font-size:12px;color:var(--muted);font-weight:800}
-.player-extra{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid var(--line);border-radius:14px;background:white;padding:11px 14px;color:#355443;font-weight:900}
+.playerwrap{padding:14px 18px}.screen{background:#08120c;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;isolation:isolate}
+video{width:100%;height:100%;object-fit:contain;background:#050806;position:absolute;inset:0}
+.player-overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:10px;background:linear-gradient(180deg,#0009 0%,transparent 28%,transparent 55%,#000b 100%);pointer-events:none;opacity:1;transition:opacity .2s}
+.overlay-top,.overlay-bottom,.overlay-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:auto}
+.overlay-actions{justify-content:center;gap:10px}
+.ctrl{border:0;border-radius:13px;background:#14251dcc;color:#fff;min-width:43px;height:42px;padding:4px 8px;font-size:17px;font-weight:900;backdrop-filter:blur(8px)}
+.ctrl.main{background:var(--green);color:#fff;width:52px;height:48px;font-size:21px}
+.ctrl small{font-size:9px;display:block;line-height:1.1}
+.ctrl.labelled{font-size:12px;min-width:46px}
+.screen .loading{position:absolute;z-index:4;color:#fff;font-weight:900;background:#000b;padding:9px 13px;border-radius:20px;font-size:13px;pointer-events:none;max-width:85%;text-align:center}
+.player-title{font-size:20px;font-weight:1000;margin:13px 0 3px}.player-sub{font-size:12px;color:var(--muted);font-weight:800}
+.player-extra{display:none}
+.player-toast{position:absolute;z-index:5;left:50%;bottom:65px;transform:translateX(-50%);background:#000c;color:#fff;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap;display:none}
 .related{padding:0 18px}.related h3{margin:8px 0 12px}.relatedgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .empty{padding:35px 18px;text-align:center;color:var(--muted);font-weight:800}
 .drawerback{display:none;position:fixed;inset:0;background:#07150b66;z-index:30}.drawerback.show{display:block}.drawer{width:min(82vw,320px);height:100%;background:white;padding:24px 18px;box-shadow:15px 0 40px #0002}.drawer .wordmark{margin:12px 0 30px}.drawer button{width:100%;text-align:left;border:0;background:#f1faf3;padding:14px;border-radius:13px;margin:5px 0;color:#245438;font-weight:900}
 @media(min-width:700px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.relatedgrid{grid-template-columns:repeat(5,1fr)}.hero{min-height:190px}.tile .label{font-size:15px}}
-@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wordmark{font-size:26px}.hero{min-height:145px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wordmark{font-size:26px}.hero{min-height:145px}.player-overlay{padding:7px}.ctrl{min-width:38px;height:39px;padding:3px 6px}.ctrl.main{width:47px;height:44px}.overlay-actions{gap:6px}}
+.screen:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;background:#000}
+.screen:fullscreen video{object-fit:contain}
+.screen:fullscreen .player-overlay{padding:18px}
 </style></head>
 <body><div class="app">
 <header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button><div class="wordmark"><span class="k">K</span>ido<span class="f">F</span>ar</div><button class="iconbtn" id="topSearch" aria-label="Search">⌕</button></header>
@@ -54,16 +65,29 @@ video{width:100%;height:100%;object-fit:contain;background:#050806}.screen .load
 <section id="playerView" class="view">
 <div class="pagehead"><button class="back" id="backBtn">‹</button><h2>Now Playing</h2></div>
 <div class="playerwrap">
-<div class="screen"><video id="video" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video><div class="loading" id="playerStatus">Choose a channel</div></div>
-<div class="playtools">
-<button class="ctrl" id="back10" title="Back 10 seconds">↶<small>10 sec</small></button>
-<button class="ctrl main" id="playPause" title="Play/Pause">▶</button>
-<button class="ctrl" id="forward10" title="Forward 10 seconds">↷<small>10 sec</small></button>
-<button class="ctrl" id="rotateBtn" title="Rotate screen">⟳<small>Rotate</small></button>
-<button class="ctrl" id="fullscreenBtn" title="Fullscreen">⛶<small>Full</small></button>
+<div class="screen" id="playerScreen">
+<video id="video" playsinline webkit-playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+<div class="player-overlay">
+ <div class="overlay-top">
+  <button class="ctrl labelled" id="subtitleBtn" title="Subtitles">CC</button>
+  <span style="color:white;font-size:12px;font-weight:900" id="overlayName">KidoFar Live</span>
+  <div style="display:flex;gap:6px"><button class="ctrl labelled" id="settingsBtn" title="Settings">⚙</button><button class="ctrl labelled" id="favoriteBtn" title="Favorite">♡</button></div>
+ </div>
+ <div class="overlay-actions">
+  <button class="ctrl" id="back10" title="Back 10 seconds">↶<small>10 sec</small></button>
+  <button class="ctrl main" id="playPause" title="Play/Pause">▶</button>
+  <button class="ctrl" id="forward10" title="Forward 10 seconds">↷<small>10 sec</small></button>
+ </div>
+ <div class="overlay-bottom">
+  <button class="ctrl labelled" id="rotateBtn" title="Rotate screen">⟳ Rotate</button>
+  <span style="color:#fff;font-size:11px;font-weight:800">LIVE</span>
+  <button class="ctrl labelled" id="fullscreenBtn" title="Fullscreen">⛶ Full</button>
+ </div>
+</div>
+<div class="loading" id="playerStatus">Choose a channel</div>
+<div class="player-toast" id="playerToast"></div>
 </div>
 <div class="player-title" id="playingTitle">Select a cartoon</div><div class="player-sub">Live Cartoon Channel</div>
-<div class="player-extra"><button class="pill" id="subtitleBtn">CC · Subtitles</button><button class="pill" id="settingsBtn">⚙ Settings</button><button class="pill" id="favoriteBtn">♡ Favorite</button></div>
 </div>
 <div class="related"><h3>Related Cartoons</h3><div class="relatedgrid" id="relatedGrid"></div></div>
 </section>
@@ -76,35 +100,84 @@ video{width:100%;height:100%;object-fit:contain;background:#050806}.screen .load
 </nav>
 </div>
 <div class="drawerback" id="drawerBack"><aside class="drawer"><div class="wordmark"><span class="k">K</span>ido<span class="f">F</span>ar</div><button data-dest="home">⌂ &nbsp; Home</button><button data-dest="categories">▦ &nbsp; Categories</button><button data-dest="favorites">♡ &nbsp; Favorites</button><button id="closeDrawer">✕ &nbsp; Close menu</button><p style="color:#8a9b90;font-size:12px;margin:24px 5px">Watch • Enjoy • Grow</p></aside></div>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
 const grid=document.getElementById('cartoonGrid'), search=document.getElementById('searchInput'), video=document.getElementById('video');
-let channels=[], current=null, hls=null, favorites=JSON.parse(localStorage.getItem('kidofar-favs')||'[]');
+const playerScreen=document.getElementById('playerScreen');
+let channels=[], current=null, hls=null, favorites=JSON.parse(localStorage.getItem('kidofar-favs')||'[]'), toastTimer=null;
 const colors=[['#12a95a','#76d99a'],['#2789d8','#7ec9ed'],['#f28a35','#ffd16a'],['#8c64d9','#c2a5f4'],['#ed6b85','#ffb5bb'],['#20a9a2','#8be1d4']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function tile(c,i){let col=colors[i%colors.length],letter=(c.name.match(/[A-Za-z0-9]/)||['K'])[0];return `<button class="tile" data-id="${i}"><div class="poster" style="--c1:${col[0]};--c2:${col[1]}"><span class="initial">${esc(letter.toUpperCase())}</span></div><span class="label">${esc(c.name)}</span></button>`}
 function render(list,target=grid){target.innerHTML=list.map(c=>tile(c,channels.indexOf(c))).join('');target.querySelectorAll('.tile').forEach(b=>b.onclick=()=>openPlayer(Number(b.dataset.id)))}
 function updateHome(){let q=search.value.trim().toLowerCase();let found=channels.filter(c=>c.name.toLowerCase().includes(q));render(found);document.getElementById('count').textContent=found.length+' Cartoons'}
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(name+'View').classList.add('active');document.getElementById('bottomNav').style.display=name==='player'?'none':'flex';document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.view===name));}
-function setStatus(s){document.getElementById('playerStatus').textContent=s;document.getElementById('playerStatus').style.display=s?'block':'none'}
-function stopStream(){if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute('src');video.load()}
-function openPlayer(i){current=channels[i];if(!current)return;showView('player');document.getElementById('playingTitle').textContent=current.name;document.getElementById('favoriteBtn').textContent=favorites.includes(i)?'♥ Favorite':'♡ Favorite';stopStream();setStatus('Connecting to stream…');
- const url=current.url;
- if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().catch(()=>setStatus('Tap Play to start'))}
- else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().catch(()=>setStatus('Tap Play to start'))});hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)setStatus('Stream unavailable in browser')})}
- else setStatus('This browser cannot play HLS streams');
+function setStatus(s){const el=document.getElementById('playerStatus');el.textContent=s;el.style.display=s?'block':'none'}
+function showToast(s){const el=document.getElementById('playerToast');el.textContent=s;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2200)}
+function stopStream(){if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute('src');video.load();setStatus('')}
+function openPlayer(i){
+ current=channels[i];if(!current)return;showView('player');
+ document.getElementById('playingTitle').textContent=current.name;
+ document.getElementById('overlayName').textContent=current.name;
+ document.getElementById('favoriteBtn').textContent=favorites.includes(i)?'♥':'♡';
+ stopStream();setStatus('Connecting to stream…');
+ // Remove M3U metadata fragments such as #fb:M3U_World_4K before playback.
+ const url=String(current.url||'').split('#')[0].trim();
+ if(!url){setStatus('Stream URL is empty');return}
+ if(video.canPlayType('application/vnd.apple.mpegurl')){
+  video.src=url;video.play().catch(err=>setStatus('Tap Play to start ('+err.name+')'));
+ } else if(window.Hls&&Hls.isSupported()){
+  hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:30,manifestLoadingTimeOut:20000});
+  hls.loadSource(url);hls.attachMedia(video);
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().catch(err=>setStatus('Tap Play to start ('+err.name+')'))});
+  hls.on(Hls.Events.ERROR,(e,d)=>{
+   if(!d.fatal)return;
+   let msg='Stream unavailable';
+   if(d.type===Hls.ErrorTypes.NETWORK_ERROR)msg='Network/CORS error — stream server may block this app';
+   else if(d.type===Hls.ErrorTypes.MEDIA_ERROR)msg='Unsupported or damaged video format';
+   setStatus(msg);
+   console.error('KidoFar HLS error:',d.type,d.details,d);
+   if(d.type===Hls.ErrorTypes.NETWORK_ERROR)hls.startLoad();
+   else if(d.type===Hls.ErrorTypes.MEDIA_ERROR)hls.recoverMediaError();
+  });
+ } else setStatus('HLS playback is not supported on this device');
  render(channels.filter((c,j)=>j!==i).slice(0,6),document.getElementById('relatedGrid'));
 }
-video.addEventListener('playing',()=>setStatus(''));video.addEventListener('waiting',()=>setStatus('Buffering…'));video.addEventListener('error',()=>setStatus('Stream could not be played'));
-document.getElementById('playPause').onclick=()=>{if(video.paused)video.play().catch(()=>setStatus('Playback failed'));else video.pause()};
-video.addEventListener('play',()=>document.getElementById('playPause').textContent='Ⅱ');video.addEventListener('pause',()=>document.getElementById('playPause').textContent='▶');
-document.getElementById('back10').onclick=()=>{if(Number.isFinite(video.duration))video.currentTime=Math.max(0,video.currentTime-10)};
-document.getElementById('forward10').onclick=()=>{if(Number.isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+10)};
-document.getElementById('fullscreenBtn').onclick=()=>{const el=document.querySelector('.screen');if(document.fullscreenElement)document.exitFullscreen();else el.requestFullscreen?.()};
-document.getElementById('rotateBtn').onclick=async()=>{try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');else alert('Rotate your device to landscape mode.')}catch(e){alert('Please rotate your device manually.')}};
-document.getElementById('subtitleBtn').onclick=()=>{const tracks=video.textTracks;if(!tracks.length){alert('No subtitle track is provided by this live stream.');return}for(let t of tracks)t.mode=t.mode==='showing'?'disabled':'showing'};
-document.getElementById('settingsBtn').onclick=()=>{const rates=[1,1.25,1.5,2];let next=rates[(rates.indexOf(video.playbackRate)+1)%rates.length];video.playbackRate=next;alert('Playback speed: '+next+'x')};
-document.getElementById('favoriteBtn').onclick=()=>{if(current){let i=channels.indexOf(current);favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];localStorage.setItem('kidofar-favs',JSON.stringify(favorites));document.getElementById('favoriteBtn').textContent=favorites.includes(i)?'♥ Favorite':'♡ Favorite'}};
+video.addEventListener('playing',()=>setStatus(''));
+video.addEventListener('waiting',()=>setStatus('Buffering…'));
+video.addEventListener('error',()=>{const e=video.error;let msg='Stream could not be played';if(e)msg+=' (code '+e.code+')';setStatus(msg)});
+document.getElementById('playPause').onclick=()=>{if(video.paused)video.play().catch(err=>setStatus('Playback failed ('+err.name+')'));else video.pause()};
+video.addEventListener('play',()=>document.getElementById('playPause').textContent='Ⅱ');
+video.addEventListener('pause',()=>document.getElementById('playPause').textContent='▶');
+function seekBy(seconds){if(!Number.isFinite(video.duration)||video.duration===Infinity){showToast('Live stream does not support seeking');return}video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+seconds))}
+document.getElementById('back10').onclick=()=>seekBy(-10);
+document.getElementById('forward10').onclick=()=>seekBy(10);
+document.getElementById('fullscreenBtn').onclick=async()=>{
+ try{
+  if(document.fullscreenElement){await document.exitFullscreen();return}
+  if(playerScreen.requestFullscreen)await playerScreen.requestFullscreen();
+  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+  else showToast('Fullscreen is not supported on this device');
+ }catch(e){showToast('Fullscreen is not available')}
+};
+document.getElementById('rotateBtn').onclick=async()=>{
+ try{
+  if(!document.fullscreenElement && playerScreen.requestFullscreen)await playerScreen.requestFullscreen();
+  if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');showToast('Landscape mode enabled')}
+  else showToast('Please rotate your device to landscape');
+ }catch(e){showToast('Please rotate your device to landscape')}
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&screen.orientation?.unlock){try{screen.orientation.unlock()}catch(e){}}});
+document.getElementById('subtitleBtn').onclick=()=>{
+ const tracks=video.textTracks;if(!tracks.length){showToast('No subtitles are provided by this live stream');return}
+ let showing=false;for(let t of tracks){if(t.mode==='showing')t.mode='disabled';else{t.mode='showing';showing=true}}
+ showToast(showing?'Subtitles on':'Subtitles off');
+};
+document.getElementById('settingsBtn').onclick=()=>{
+ const rates=[1,1.25,1.5,2];let next=rates[(rates.indexOf(video.playbackRate)+1)%rates.length];video.playbackRate=next;showToast('Playback speed: '+next+'x');
+};
+document.getElementById('favoriteBtn').onclick=()=>{
+ if(current){let i=channels.indexOf(current);favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];localStorage.setItem('kidofar-favs',JSON.stringify(favorites));document.getElementById('favoriteBtn').textContent=favorites.includes(i)?'♥':'♡';showToast(favorites.includes(i)?'Added to favorites':'Removed from favorites')}
+};
 document.getElementById('backBtn').onclick=()=>{stopStream();showView('home')};
 search.addEventListener('input',updateHome);
 document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>{let v=b.dataset.view;if(v==='search'){showView('home');search.focus();return}if(v==='favorites'){showView('favorites');let list=favorites.map(i=>channels[i]).filter(Boolean);render(list,document.getElementById('favoriteGrid'));document.getElementById('noFav').style.display=list.length?'none':'block';return}showView(v)});
@@ -113,6 +186,6 @@ document.getElementById('menuBtn').onclick=()=>document.getElementById('drawerBa
 document.getElementById('closeDrawer').onclick=()=>document.getElementById('drawerBack').classList.remove('show');
 document.getElementById('drawerBack').onclick=e=>{if(e.target.id==='drawerBack')e.currentTarget.classList.remove('show')};
 document.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{document.getElementById('drawerBack').classList.remove('show');showView(b.dataset.dest)});
-fetch('channels.json').then(r=>r.json()).then(data=>{channels=data;updateHome()}).catch(()=>{grid.innerHTML='<div class="empty">Could not load channel list. Check channels.json.</div>'});
+fetch('channels.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw new Error('channels.json must contain an array');channels=data;updateHome()}).catch(err=>{console.error(err);grid.innerHTML='<div class="empty">Could not load channel list. Check channels.json.</div>'});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
