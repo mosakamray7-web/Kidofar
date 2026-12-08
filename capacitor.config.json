@@ -1,0 +1,6 @@
+{
+  "appId": "com.kidofar.app",
+  "appName": "KidoFar",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
